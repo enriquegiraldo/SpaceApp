@@ -4,6 +4,7 @@ import Cabecera from "./components/Cabecera"
 import BarraLateral from "./components/BarraLateral"
 import Banner from "./components/Banner"
 import banner from "./assets/banner.png"
+import Galeria from "./components/Galeria"
 const FondoGradiente = styled.div`
 background: linear-gradient(175deg, #041833 4.16%, #04244F 48%, #154580 96.76%);
 width:100%;
@@ -20,6 +21,12 @@ const MainContainer = styled.main`
   gap: 24px;
 `
 
+const ContenidoGaleria = styled.section`
+  display: flex;
+  flex-direction: column;
+  flex-grow: 1;
+`
+
 function App() {
 
 
@@ -31,8 +38,12 @@ function App() {
           <Cabecera />
           <MainContainer>
             <BarraLateral />
-            <Banner texto="La galería más completa del espacio" backgroundImage={banner} />
-
+           
+            <ContenidoGaleria>
+               <Banner texto="La galería más completa del espacio" backgroundImage={banner} />
+               <Galeria />
+            </ContenidoGaleria>
+            
           </MainContainer>
 
         </AppContainer>
