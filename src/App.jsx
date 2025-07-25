@@ -11,7 +11,7 @@ min-height:100vh;
 `
 
 const AppContainer = styled.div`
-  width: 2440px;
+  width: 2560px;
   max-width: 100%;
   margin: 0 auto;
 `
