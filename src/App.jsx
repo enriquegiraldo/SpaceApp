@@ -5,6 +5,8 @@ import BarraLateral from "./components/BarraLateral"
 import Banner from "./components/Banner"
 import banner from "./assets/banner.png"
 import Galeria from "./components/Galeria"
+import fotos from "./fotos.json"
+import { useState } from "react"
 const FondoGradiente = styled.div`
 background: linear-gradient(175deg, #041833 4.16%, #04244F 48%, #154580 96.76%);
 width:100%;
@@ -27,8 +29,8 @@ const ContenidoGaleria = styled.section`
   flex-grow: 1;
 `
 
-function App() {
-
+const App=()=> {
+const[fotosDeGaleria, setFotosDeGaleria]=useState(fotos)
 
   return (
     <>
@@ -38,16 +40,12 @@ function App() {
           <Cabecera />
           <MainContainer>
             <BarraLateral />
-           
             <ContenidoGaleria>
-               <Banner texto="La galería más completa del espacio" backgroundImage={banner} />
-               <Galeria />
+              <Banner texto="La galería más completa del espacio" backgroundImage={banner} />
+              <Galeria fotos={fotosDeGaleria}/>
             </ContenidoGaleria>
-            
           </MainContainer>
-
         </AppContainer>
-
       </FondoGradiente>
     </>
   )
