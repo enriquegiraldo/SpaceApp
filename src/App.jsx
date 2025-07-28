@@ -7,6 +7,8 @@ import banner from "./assets/banner.png"
 import Galeria from "./components/Galeria"
 import fotos from "./fotos.json"
 import { useState } from "react"
+
+
 const FondoGradiente = styled.div`
 background: linear-gradient(175deg, #041833 4.16%, #04244F 48%, #154580 96.76%);
 width:100%;
@@ -14,7 +16,7 @@ min-height:100vh;
 `
 
 const AppContainer = styled.div`
-  width: 2560px;
+  width: 2480px;
   max-width: 100%;
   margin: 0 auto;
 `
