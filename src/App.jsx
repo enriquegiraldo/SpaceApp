@@ -7,7 +7,7 @@ import banner from "./assets/banner.png";
 import Galeria from "./components/Galeria";
 import fotos from "./fotos.json";
 import { useState } from "react";
-import ModalZoom from "./components/ModalZoom"; 
+import ModalZoom from "./components/ModalZoom";
 
 const FondoGradiente = styled.div`
   background: linear-gradient(
@@ -54,7 +54,7 @@ const ContenidoGaleria = styled.section`
 
 const App = () => {
   const [fotosDeGaleria] = useState(fotos); // No se modifica, podrías usar directamente fotos
-const [fotoSeleccionada, setFotoSeleccionada] = useState(null);
+  const [fotoSeleccionada, setFotoSeleccionada] = useState(null);
   return (
     <>
       <FondoGradiente>
@@ -64,11 +64,11 @@ const [fotoSeleccionada, setFotoSeleccionada] = useState(null);
           <MainContainer>
             <BarraLateral />
             <ContenidoGaleria>
-              <Banner 
-                texto="La galería más completa del espacio" 
-                backgroundImage={banner} 
+              <Banner
+                texto="La galería más completa del espacio"
+                backgroundImage={banner}
               />
-            <Galeria alSeleccionarFoto = {foto=>setFotoSeleccionada(foto)} fotos={fotosDeGaleria} />
+              <Galeria alSeleccionarFoto={foto => setFotoSeleccionada(foto)} fotos={fotosDeGaleria} />
             </ContenidoGaleria>
           </MainContainer>
         </AppContainer>
