@@ -22,4 +22,4 @@ const BarraLateral = () => {
         </aside>)
 }
 
-export default BarraLateral
+export default BarraLateral;

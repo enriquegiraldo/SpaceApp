@@ -1,56 +1,77 @@
-import styled from "styled-components"
-import GlobalStyles from "./components/GlobalStyles"
-import Cabecera from "./components/Cabecera"
-import BarraLateral from "./components/BarraLateral"
-import Banner from "./components/Banner"
-import banner from "./assets/banner.png"
-import Galeria from "./components/Galeria"
-import fotos from "./fotos.json"
-import { useState } from "react"
-
+import styled from "styled-components";
+import GlobalStyles from "./components/GlobalStyles";
+import Cabecera from "./components/Cabecera";
+import BarraLateral from "./components/BarraLateral";
+import Banner from "./components/Banner";
+import banner from "./assets/banner.png";
+import Galeria from "./components/Galeria";
+import fotos from "./fotos.json";
+import { useState } from "react";
 
 const FondoGradiente = styled.div`
-background: linear-gradient(175deg, #041833 4.16%, #04244F 48%, #154580 96.76%);
-width:100%;
-min-height:100vh;
-`
+  background: linear-gradient(
+    175deg, 
+    #041833 4.16%, 
+    #04244F 48%, 
+    #154580 96.76%
+  );
+  width: 100%;
+  min-height: 100vh;
+  padding: 24px 0;
+`;
 
 const AppContainer = styled.div`
-  width: 2480px;
-  max-width: 100%;
+  width: 100%;
+  max-width: 1440px; /* Máximo ancho para pantallas grandes */
   margin: 0 auto;
-`
+  padding: 0 16px;
+  box-sizing: border-box;
+
+  @media (max-width: 768px) {
+    padding: 0 8px;
+  }
+`;
+
 const MainContainer = styled.main`
   display: flex;
+
   gap: 24px;
-`
+  margin-top: 32px;
+
+  @media (max-width: 1024px) {
+    flex-direction: column;
+    gap: 32px;
+  }
+`;
 
 const ContenidoGaleria = styled.section`
   display: flex;
   flex-direction: column;
   flex-grow: 1;
-`
+  width: 100%;
+`;
 
-const App=()=> {
-const[fotosDeGaleria, setFotosDeGaleria]=useState(fotos)
+const App = () => {
+  const [fotosDeGaleria] = useState(fotos); // No se modifica, podrías usar directamente fotos
 
   return (
-    <>
-      <FondoGradiente>
-        <GlobalStyles />
-        <AppContainer>
-          <Cabecera />
-          <MainContainer>
-            <BarraLateral />
-            <ContenidoGaleria>
-              <Banner texto="La galería más completa del espacio" backgroundImage={banner} />
-              <Galeria fotos={fotosDeGaleria}/>
-            </ContenidoGaleria>
-          </MainContainer>
-        </AppContainer>
-      </FondoGradiente>
-    </>
-  )
-}
+    <FondoGradiente>
+      <GlobalStyles />
+      <AppContainer>
+        <Cabecera />
+        <MainContainer>
+          <BarraLateral />
+          <ContenidoGaleria>
+            <Banner 
+              texto="La galería más completa del espacio" 
+              backgroundImage={banner} 
+            />
+            <Galeria fotos={fotosDeGaleria} />
+          </ContenidoGaleria>
+        </MainContainer>
+      </AppContainer>
+    </FondoGradiente>
+  );
+};
 
-export default App
+export default App;

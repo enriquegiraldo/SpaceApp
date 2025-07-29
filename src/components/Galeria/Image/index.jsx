@@ -1,5 +1,6 @@
 import styled from "styled-components";
 import BotonIcono from "../../BotonIcono";
+import PropTypes from 'prop-types'; // Importar PropTypes
 
 const Figure = styled.figure`
   width: ${(props) => (props.$expandida ? "90%" : "460px")};
@@ -56,27 +57,56 @@ const Figure = styled.figure`
     }
   }
 `;
+
 const Pie = styled.footer`
-    display: flex;
-    justify-content: space-between;
-    align-items: center;
-`
-const Imagen = ({foto, expandida=false}) => {
-    return (
-    <Figure>
-        <img src={foto.path} alt={foto.alt} />
-        <figcaption>
-            <h3>{foto.titulo}</h3>
-            <Pie>
-                <h4>{foto.fuente}</h4>
-                
-                    <BotonIcono>
-                        <img src="/iconos/favorito.png" alt="Icono de favorito"/>
-                    </BotonIcono>{!expandida && <BotonIcono aria-hidden={expandida}><img src="/iconos/expandir.png" alt="Icono de expandir" /></BotonIcono>}
-            </Pie>
-        </figcaption>
-    </Figure>)
-}
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+`;
+
+const Imagen = ({ foto, expandida = false }) => {
+  return (
+    <Figure $expandida={expandida}> {/* Pasar la prop $expandida */}
+      <img src={foto.path} alt={foto.alt || foto.titulo} />
+      <figcaption>
+        <h3>{foto.titulo}</h3>
+        <Pie>
+          <h4>{foto.fuente}</h4>
+          <div>
+            <BotonIcono>
+              <img 
+                src="/iconos/favorito.png" 
+                alt="Icono de favorito" 
+              />
+            </BotonIcono>
+            {!expandida && (
+              <BotonIcono aria-hidden={expandida}>
+                <img src="/iconos/expandir.png" alt="Icono de expandir" />
+              </BotonIcono>
+            )}
+          </div>
+        </Pie>
+      </figcaption>
+    </Figure>
+  );
+};
+
+// Validación de PropTypes
+Imagen.propTypes = {
+  foto: PropTypes.shape({
+    id: PropTypes.oneOfType([PropTypes.string, PropTypes.number]).isRequired,
+    path: PropTypes.string.isRequired,
+    alt: PropTypes.string,
+    titulo: PropTypes.string.isRequired,
+    fuente: PropTypes.string.isRequired,
+    tagId: PropTypes.number.isRequired
+  }).isRequired,
+  expandida: PropTypes.bool
+};
+
+// Valores por defecto para props opcionales
+Imagen.defaultProps = {
+  expandida: false
+};
 
 export default Imagen;
-

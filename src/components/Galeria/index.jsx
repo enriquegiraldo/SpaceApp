@@ -3,6 +3,7 @@ import Titulo from "../Titulo"
 import Populares from "./Populares"
 import Imagen from "./Image"
 import Tags from "./Tags"
+import PropTypes from "prop-types"
 
 const GaleriaContainer = styled.div`
     display: flex;
@@ -11,9 +12,8 @@ const SeccionFluida = styled.section`
     flex-grow: 1;
 `
 const ImagenesContainer = styled.section`
-    display: flex;
-    justify-content: space-between;
-    flex-wrap: wrap;
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
     gap: 24px;
 `
 
@@ -34,7 +34,20 @@ const Galeria = ({ fotos = [] }) => {
                 <Populares />
             </GaleriaContainer>
         </>
+    );
+};
+
+// Validación de PropTypes
+Galeria.propTypes = {
+    fotos: PropTypes.arrayOf(
+        PropTypes.shape({
+            id: PropTypes.oneOfType([PropTypes.string, PropTypes.number]).isRequired,
+            titulo: PropTypes.string.isRequired,
+            fuente: PropTypes.string.isRequired,
+            path: PropTypes.string.isRequired,
+            tagId: PropTypes.number.isRequired
+        })
     )
-}
+};
 
 export default Galeria;
