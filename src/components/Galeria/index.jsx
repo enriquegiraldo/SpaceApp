@@ -17,7 +17,7 @@ const ImagenesContainer = styled.section`
     gap: 24px;
 `
 
-const Galeria = ({ fotos = [] }) => {
+const Galeria = ({ fotos = [], alSeleccionarFoto }) => {
     return (
         <>
             <Tags />
@@ -26,7 +26,8 @@ const Galeria = ({ fotos = [] }) => {
                     <Titulo>Navega por la galeria</Titulo>
                     <ImagenesContainer>
                         {fotos.map(foto => {
-                            return <Imagen key={foto.id} foto={foto} expandida={false} />
+                            
+                            return <Imagen  alSolicitarZoom = {alSeleccionarFoto} key={foto.id} foto={foto} expandida={false} />
                         })}
 
                     </ImagenesContainer>

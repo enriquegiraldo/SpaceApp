@@ -1,16 +1,16 @@
 import styled from "styled-components";
 import BotonIcono from "../../BotonIcono";
-import PropTypes from 'prop-types'; // Importar PropTypes
+import PropTypes from "prop-types"; // Importar PropTypes
 
 const Figure = styled.figure`
-  width: ${(props) => (props.$expandida ? "90%" : "460px")};
+  width: ${props => (props.$expandida ? "90%" : "460px")};
   max-width: 100%;
   margin: 0 0 2rem 0;
   display: flex;
   flex-direction: column;
   transition: width 0.3s ease-in-out;
   box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);
-  
+
   & > img {
     max-width: 100%;
     height: auto;
@@ -24,33 +24,35 @@ const Figure = styled.figure`
     border-radius: 0px 0px 20px 20px;
     color: white;
     box-sizing: border-box;
-    padding: 16px;
+    padding: 12px;
     display: flex;
     flex-direction: column;
-    gap: 8px;
-    
+
+
     h3 {
       font-family: "GandhiSansBold";
       font-size: 1.25rem;
     }
-    
+
     h4 {
+      flex-grow: 1;
       font-weight: 400;
       opacity: 0.8;
     }
-    
+
     h3,
     h4 {
       margin: 0;
+      font-size: 1rem;
     }
   }
 
   @media (max-width: 768px) {
-    width: ${(props) => (props.$expandida ? "95%" : "100%")};
-    
+    width: ${props => (props.$expandida ? "95%" : "100%")};
+
     figcaption {
       padding: 12px;
-      
+
       h3 {
         font-size: 1.1rem;
       }
@@ -64,27 +66,30 @@ const Pie = styled.footer`
   align-items: center;
 `;
 
-const Imagen = ({ foto, expandida = false }) => {
+const IconosContainer = styled.div`
+  display: flex;
+  gap: 8px;
+`;
+
+const Imagen = ({ foto, expandida = false, alSolicitarZoom }) => {
   return (
-    <Figure $expandida={expandida}> {/* Pasar la prop $expandida */}
+    <Figure $expandida={expandida}>
+      {" "}{/* Pasar la prop $expandida */}
       <img src={foto.path} alt={foto.alt || foto.titulo} />
       <figcaption>
         <h3>{foto.titulo}</h3>
         <Pie>
           <h4>{foto.fuente}</h4>
-          <div>
+          <IconosContainer>
             <BotonIcono>
-              <img 
-                src="/iconos/favorito.png" 
-                alt="Icono de favorito" 
-              />
+              <img src="/iconos/favorito.png" alt="Icono de favorito" />
             </BotonIcono>
             {!expandida && (
-              <BotonIcono aria-hidden={expandida}>
+              <BotonIcono aria-hidden={expandida} onClick={()=>alSolicitarZoom(foto)}>
                 <img src="/iconos/expandir.png" alt="Icono de expandir" />
               </BotonIcono>
             )}
-          </div>
+          </IconosContainer>
         </Pie>
       </figcaption>
     </Figure>
@@ -99,14 +104,14 @@ Imagen.propTypes = {
     alt: PropTypes.string,
     titulo: PropTypes.string.isRequired,
     fuente: PropTypes.string.isRequired,
-    tagId: PropTypes.number.isRequired
+    tagId: PropTypes.number.isRequired,
   }).isRequired,
-  expandida: PropTypes.bool
+  expandida: PropTypes.bool,
 };
 
 // Valores por defecto para props opcionales
 Imagen.defaultProps = {
-  expandida: false
+  expandida: false,
 };
 
 export default Imagen;

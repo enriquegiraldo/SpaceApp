@@ -7,6 +7,7 @@ import banner from "./assets/banner.png";
 import Galeria from "./components/Galeria";
 import fotos from "./fotos.json";
 import { useState } from "react";
+import ModalZoom from "./components/ModalZoom"; 
 
 const FondoGradiente = styled.div`
   background: linear-gradient(
@@ -22,7 +23,7 @@ const FondoGradiente = styled.div`
 
 const AppContainer = styled.div`
   width: 100%;
-  max-width: 1440px; /* Máximo ancho para pantallas grandes */
+  max-width: 2440px; /* Máximo ancho para pantallas grandes */
   margin: 0 auto;
   padding: 0 16px;
   box-sizing: border-box;
@@ -53,24 +54,27 @@ const ContenidoGaleria = styled.section`
 
 const App = () => {
   const [fotosDeGaleria] = useState(fotos); // No se modifica, podrías usar directamente fotos
-
+const [fotoSeleccionada, setFotoSeleccionada] = useState(null);
   return (
-    <FondoGradiente>
-      <GlobalStyles />
-      <AppContainer>
-        <Cabecera />
-        <MainContainer>
-          <BarraLateral />
-          <ContenidoGaleria>
-            <Banner 
-              texto="La galería más completa del espacio" 
-              backgroundImage={banner} 
-            />
-            <Galeria fotos={fotosDeGaleria} />
-          </ContenidoGaleria>
-        </MainContainer>
-      </AppContainer>
-    </FondoGradiente>
+    <>
+      <FondoGradiente>
+        <GlobalStyles />
+        <AppContainer>
+          <Cabecera />
+          <MainContainer>
+            <BarraLateral />
+            <ContenidoGaleria>
+              <Banner 
+                texto="La galería más completa del espacio" 
+                backgroundImage={banner} 
+              />
+            <Galeria alSeleccionarFoto = {foto=>setFotoSeleccionada(foto)} fotos={fotosDeGaleria} />
+            </ContenidoGaleria>
+          </MainContainer>
+        </AppContainer>
+        <ModalZoom foto={fotoSeleccionada} />
+      </FondoGradiente>
+    </>
   );
 };
 

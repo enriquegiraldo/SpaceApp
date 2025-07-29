@@ -8,16 +8,19 @@ const ItemListaEstilizado = styled.li`
     display: flex;
     align-items: center;
     gap: 16px;
-    cursor: pointer;
-    transition: all 0.3s ease;
-    
-    &:hover {
-        color: #7B78E5;
-        transform: translateX(5px);
-    }
-    
     color: ${props => props.$activo ? "#7B78E5" : "#D9D9D9"};
     font-family: ${props => props.$activo ? "GandhiSansBold" : "GandhiSansRegular"};
+    
+    /* Evitar que el texto se divida en varias líneas */
+    white-space: nowrap;
+`;
+
+const TextoItem = styled.span`
+    /* Asegurar que el texto no se rompa */
+    display: inline-block;
+    max-width: 100%;
+    overflow: hidden;
+    text-overflow: ellipsis;
 `;
 
 const ItemNavegacion = ({ children, iconoActivo, iconoInactivo, activo = false }) => {
@@ -27,7 +30,7 @@ const ItemNavegacion = ({ children, iconoActivo, iconoInactivo, activo = false }
                 src={activo ? iconoActivo : iconoInactivo} 
                 alt={activo ? "Ícono activo" : "Ícono inactivo"} 
             />
-            {children}
+            <TextoItem>{children}</TextoItem>
         </ItemListaEstilizado>
     );
 };
