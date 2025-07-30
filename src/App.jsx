@@ -55,6 +55,11 @@ const ContenidoGaleria = styled.section`
 const App = () => {
   const [fotosDeGaleria] = useState(fotos); // No se modifica, podrías usar directamente fotos
   const [fotoSeleccionada, setFotoSeleccionada] = useState(null);
+  const alAltenerarFavoritos=({foto})=>{
+    console.log(foto);
+    
+  }
+
   return (
     <>
       <FondoGradiente>

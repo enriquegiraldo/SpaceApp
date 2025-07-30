@@ -72,6 +72,8 @@ const IconosContainer = styled.div`
 `;
 
 const Imagen = ({ foto, expandida = false, alSolicitarZoom }) => {
+
+  
   return (
     <Figure $expandida={expandida}>
       {" "}{/* Pasar la prop $expandida */}

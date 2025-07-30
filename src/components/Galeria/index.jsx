@@ -17,22 +17,25 @@ const ImagenesContainer = styled.section`
     gap: 24px;
 `
 
-const Galeria = ({ fotos = [], alSeleccionarFoto }) => {
+const Galeria = ({ fotos = [], alSeleccionarFoto }) => { 
     return (
         <>
-            <Tags />
-            <GaleriaContainer>
-                <SeccionFluida>
-                    <Titulo>Navega por la galeria</Titulo>
-                    <ImagenesContainer>
+            <Tags /> {/* componente  */}
+            <GaleriaContainer> {/*style Componente*/}
+                <SeccionFluida> {/*style Componente*/}
+                    <Titulo>Navega por la galeria</Titulo> {/* Componente*/}
+                    <ImagenesContainer> {/* style Componente */}
                         {fotos.map(foto => {
-                            
-                            return <Imagen  alSolicitarZoom = {alSeleccionarFoto} key={foto.id} foto={foto} expandida={false} />
+                            return <Imagen
+                                alSolicitarZoom={alSeleccionarFoto}
+                                key={foto.id}
+                                foto={foto}
+                                expandida={false} />
                         })}
 
                     </ImagenesContainer>
-                </SeccionFluida>
-                <Populares />
+                </SeccionFluida> {/*style Componente*/}
+                <Populares /> {/* componente  */}
             </GaleriaContainer>
         </>
     );
@@ -40,15 +43,17 @@ const Galeria = ({ fotos = [], alSeleccionarFoto }) => {
 
 // Validación de PropTypes
 Galeria.propTypes = {
-    fotos: PropTypes.arrayOf(
-        PropTypes.shape({
-            id: PropTypes.oneOfType([PropTypes.string, PropTypes.number]).isRequired,
-            titulo: PropTypes.string.isRequired,
-            fuente: PropTypes.string.isRequired,
-            path: PropTypes.string.isRequired,
-            tagId: PropTypes.number.isRequired
-        })
-    )
+  fotos: PropTypes.arrayOf(
+    PropTypes.shape({
+      id: PropTypes.oneOfType([PropTypes.string, PropTypes.number]).isRequired,
+      titulo: PropTypes.string.isRequired,
+      fuente: PropTypes.string.isRequired,
+      path: PropTypes.string.isRequired,
+      tagId: PropTypes.number.isRequired
+    })
+  ).isRequired,
+
+  alSeleccionarFoto: PropTypes.func.isRequired
 };
 
 export default Galeria;

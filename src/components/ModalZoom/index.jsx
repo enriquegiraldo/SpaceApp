@@ -7,6 +7,7 @@ const Overlay = styled.div`
   left: 0;
   right: 0;
   bottom: 0;
+  
 `
 const DialogEstilizado=styled.dialog`
   position: absolute;
