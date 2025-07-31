@@ -53,11 +53,22 @@ const ContenidoGaleria = styled.section`
 `;
 
 const App = () => {
-  const [fotosDeGaleria] = useState(fotos); // No se modifica, podrías usar directamente fotos
+  const [fotosDeGaleria, setFotosDeGaleria] = useState(fotos); // No se modifica, podrías usar directamente fotos
   const [fotoSeleccionada, setFotoSeleccionada] = useState(null);
-  const alAltenerarFavoritos=({foto})=>{
-    console.log(foto);
-    
+  const alAltenerarFavorito = (foto) => {
+    if (foto.id === fotoSeleccionada?.id) {
+      setFotoSeleccionada({
+        ...fotoSeleccionada,
+        favorita: !foto.favorita
+      })
+    }
+    setFotosDeGaleria(fotosDeGaleria.map(fotoDeGaleria => {
+      return {
+        ...fotoDeGaleria,
+        favorita: fotoDeGaleria.id === foto.id ? !foto.favorita : fotoDeGaleria.favorita
+      }
+    }))
+
   }
 
   return (
@@ -73,14 +84,17 @@ const App = () => {
                 texto="La galería más completa del espacio"
                 backgroundImage={banner}
               />
-              <Galeria alSeleccionarFoto={foto => setFotoSeleccionada(foto)} fotos={fotosDeGaleria} />
+              <Galeria alSeleccionarFoto={foto => setFotoSeleccionada(foto)} fotos={fotosDeGaleria} alAltenerarFavorito={alAltenerarFavorito} />
             </ContenidoGaleria>
           </MainContainer>
         </AppContainer>
-        <ModalZoom foto={fotoSeleccionada} />
+        <ModalZoom foto={fotoSeleccionada} alCerrar={() => setFotoSeleccionada(null)} alAltenerarFavorito={alAltenerarFavorito} />
       </FondoGradiente>
     </>
   );
 };
 
 export default App;
+
+
+

@@ -7,6 +7,7 @@ import PropTypes from "prop-types"
 
 const GaleriaContainer = styled.div`
     display: flex;
+    gap: 21px;
 `
 const SeccionFluida = styled.section`
     flex-grow: 1;
@@ -17,7 +18,7 @@ const ImagenesContainer = styled.section`
     gap: 24px;
 `
 
-const Galeria = ({ fotos = [], alSeleccionarFoto }) => { 
+const Galeria = ({ fotos = [], alSeleccionarFoto, alAltenerarFavorito }) => { 
     return (
         <>
             <Tags /> {/* componente  */}
@@ -27,6 +28,7 @@ const Galeria = ({ fotos = [], alSeleccionarFoto }) => {
                     <ImagenesContainer> {/* style Componente */}
                         {fotos.map(foto => {
                             return <Imagen
+                            alAltenerarFavorito={alAltenerarFavorito}
                                 alSolicitarZoom={alSeleccionarFoto}
                                 key={foto.id}
                                 foto={foto}
