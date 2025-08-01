@@ -6,7 +6,6 @@ const ContainerEstilizado = styled.div`
     display: inline-block;
 `;
 
-
 const CampoTextoEstilizado = styled.input`
     height: 56px;
     padding: 12px 16px;
@@ -21,7 +20,7 @@ const CampoTextoEstilizado = styled.input`
     font-size: 20px;
     line-height: 20px;
     outline: none;
-`
+`;
 
 const IconoLupa = styled.img`
     position: absolute;
@@ -35,11 +34,9 @@ const CampoTexto = () => {
     
     return (
         <ContainerEstilizado>
-            <CampoTextoEstilizado type="text" placeholder="¿Qué estás buscando?"/>
-            <IconoLupa src={search} alt="ícono de lupa" />
-        
+            <CampoTextoEstilizado type="search" placeholder="¿Qué estás buscando?"/>
+            <IconoLupa src={search} alt="ícono de lupa" /> 
         </ContainerEstilizado>
-        
     )
 }
 

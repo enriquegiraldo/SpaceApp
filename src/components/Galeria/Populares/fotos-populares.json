@@ -23,10 +23,5 @@
       "path": "/img/populares/foto-5.png",
       "alt": "meteorito",
       "id": 5
-    },
-    {
-      "path": "../../../../public/img/populares/foto-5.png",
-      "alt": "meteorito",
-      "id": 6
     }
   ]

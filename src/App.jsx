@@ -53,7 +53,7 @@ const ContenidoGaleria = styled.section`
 `;
 
 const App = () => {
-  const [fotosDeGaleria, setFotosDeGaleria] = useState(fotos); // No se modifica, podrías usar directamente fotos
+  const [fotosDeGaleria, setFotosDeGaleria] = useState(fotos);
   const [fotoSeleccionada, setFotoSeleccionada] = useState(null);
   const alAltenerarFavorito = (foto) => {
     if (foto.id === fotoSeleccionada?.id) {

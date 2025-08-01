@@ -71,7 +71,7 @@ const IconosContainer = styled.div`
   gap: 8px;
 `;
 
-const Imagen = ({ foto, expandida = false, alSolicitarZoom, alAltenerarFavorito }) => {
+const Imagen = ({ foto, expandida = false, alSolicitarZoom, alAltenerarFavorito }) => {//los archivos los datos que estan entre ({ foto, expandida = false, alSolicitarZoom, alAltenerarFavorito }) osea: foto ,expandida false, alAlternarFavorita cumplen la misma funcion en html que    <CampoTextoEstilizado type="search" placeholder="¿Qué estás buscando?"/> por ejemplo aqui type="" y placeholder=""
 
 const iconoFavorito = foto.favorita ? "/iconos/favorito-activo.png" : "/iconos/favorito.png"
   return (
