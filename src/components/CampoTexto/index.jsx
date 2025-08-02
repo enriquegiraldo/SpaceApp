@@ -31,7 +31,7 @@ const IconoLupa = styled.img`
 `;
 
 const CampoTexto = () => {
-    
+
     return (
         <ContainerEstilizado>
             <CampoTextoEstilizado type="search" placeholder="¿Qué estás buscando?"/>

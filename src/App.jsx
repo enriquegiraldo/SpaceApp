@@ -8,6 +8,8 @@ import Galeria from "./components/Galeria";
 import fotos from "./fotos.json";
 import { useState } from "react";
 import ModalZoom from "./components/ModalZoom";
+import Pie from "./components/Pie"
+
 
 const FondoGradiente = styled.div`
   background: linear-gradient(
@@ -55,6 +57,7 @@ const ContenidoGaleria = styled.section`
 const App = () => {
   const [fotosDeGaleria, setFotosDeGaleria] = useState(fotos);
   const [fotoSeleccionada, setFotoSeleccionada] = useState(null);
+  
   const alAltenerarFavorito = (foto) => {
     if (foto.id === fotoSeleccionada?.id) {
       setFotoSeleccionada({
@@ -89,6 +92,7 @@ const App = () => {
           </MainContainer>
         </AppContainer>
         <ModalZoom foto={fotoSeleccionada} alCerrar={() => setFotoSeleccionada(null)} alAltenerarFavorito={alAltenerarFavorito} />
+      <Pie/>
       </FondoGradiente>
     </>
   );

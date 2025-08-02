@@ -24,6 +24,7 @@ const TextoItem = styled.span`
 `;
 
 const ItemNavegacion = ({ children, iconoActivo, iconoInactivo, activo = false }) => {
+    
     return (
         <ItemListaEstilizado $activo={activo}>
             <img 

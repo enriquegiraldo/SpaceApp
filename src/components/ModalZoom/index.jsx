@@ -1,4 +1,3 @@
-// ModalZoom.jsx (o donde tengas definido tu componente ModalZoom)
 import styled from "styled-components";
 import Imagen from "../Galeria/Image";
 import BotonIcono from "../BotonIcono";
