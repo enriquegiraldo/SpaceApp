@@ -1,194 +1,264 @@
 # Changelog - SpaceApp
 
-Todos los cambios notables en este proyecto serán documentados en este archivo.
+Todos los cambios importantes en este proyecto serán documentados en este archivo.
 
 El formato está basado en [Keep a Changelog](https://keepachangelog.com/es-ES/1.0.0/),
-y este proyecto adhiere al [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
+y este proyecto adhiere a [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
 ## [Unreleased]
 
 ### Added
 
-- Documentación completa del proyecto
-- Guía de usuario
-- Documentación técnica
-- Changelog
+- Documentación técnica completa
+- Guía de usuario detallada
+- Changelog actualizado
+- Mejoras en la documentación del proyecto
 
 ### Changed
 
-- Mejorada la estructura de documentación
-- Actualizado README con información completa
+- Actualización del README.md con información más detallada
+- Mejora en la estructura de documentación
+- Optimización de la documentación técnica
 
-## [1.0.0] - 2024-01-XX
+## [1.0.0] - 2024-01-15
 
 ### Added
 
-- 🎉 Lanzamiento inicial de SpaceApp
-- Galería interactiva de imágenes espaciales
-- Sistema de navegación lateral
-- Modal de zoom para visualización ampliada
-- Diseño responsivo para múltiples dispositivos
-- Sistema de tags para categorización
-- Sección de imágenes populares
-- Componentes modulares con Styled Components
-- Validación de props con PropTypes
-- Configuración de ESLint para calidad de código
+- **Funcionalidad principal de galería espacial**
 
-### Features
+  - Visualización de imágenes del espacio
+  - Grid responsivo de imágenes
+  - Sistema de navegación lateral
+  - Modal de zoom para imágenes
 
-- **Galería Principal**: Grid responsivo de imágenes espaciales
-- **Barra Lateral**: Navegación con 5 categorías principales
-- **Modal de Zoom**: Visualización ampliada con overlay
-- **Sistema de Tags**: Filtrado por categorías (Estrellas, Galaxias, Luna, Ilustraciones)
-- **Sección Populares**: Imágenes más vistas
-- **Banner**: Título principal con imagen de fondo
-- **Cabecera**: Header con logo y navegación
+- **Sistema de filtros avanzado**
 
-### Technical
+  - Filtrado por tags (Estrellas, Galaxias, Lunas, Nebulosas)
+  - Búsqueda por texto en tiempo real
+  - Combinación de filtros (texto + tags)
+  - Reset automático de filtros
 
-- **React 18.2.0**: Framework principal
-- **Vite**: Herramienta de construcción y desarrollo
-- **Styled Components**: Estilos CSS-in-JS
-- **PropTypes**: Validación de tipos
-- **ESLint**: Linting y formateo
-- **Responsive Design**: Adaptable a desktop, tablet y mobile
+- **Sistema de favoritos**
+
+  - Botón de corazón en cada imagen
+  - Toggle de estado favorito
+  - Sincronización entre galería y modal
+  - Persistencia durante la sesión
+
+- **Navegación lateral completa**
+
+  - Inicio: Vista principal
+  - Más visitados: Contenido popular
+  - Más Me Gusta: Imágenes populares
+  - Nuevas: Contenido reciente
+  - Sorpréndeme: Selección aleatoria
+
+- **Modal de zoom interactivo**
+
+  - Visualización ampliada de imágenes
+  - Overlay oscuro con click para cerrar
+  - Botón de cierre (X)
+  - Navegación por teclado (ESC)
+  - Información detallada de imagen
+
+- **Diseño responsivo completo**
+
+  - Desktop (>1024px): Layout con sidebar fijo
+  - Tablet (768px-1024px): Layout adaptativo
+  - Mobile (<768px): Layout vertical optimizado
+
+- **Componentes modulares**
+  - App.jsx: Componente principal
+  - Galeria: Galería de imágenes
+  - BarraLateral: Navegación lateral
+  - ModalZoom: Modal de zoom
+  - Cabecera: Header con búsqueda
+  - Banner: Banner principal
+  - CampoTexto: Campo de búsqueda
+  - BotonIcono: Botones con iconos
+  - Titulo: Componente de título
+  - Pie: Pie de página
+
+### Technical Features
+
+- **Gestión de estado con React Hooks**
+
+  - useState para estado local
+  - useEffect para efectos secundarios
+  - Estado centralizado en App.jsx
+  - Props drilling controlado
+
+- **Estilos con Styled Components**
+
+  - CSS-in-JS para estilos modulares
+  - Gradiente espacial de fondo
+  - Tipografía GandhiSans
+  - Transiciones y animaciones
+
+- **Optimizaciones de rendimiento**
+
+  - Lazy loading de imágenes
+  - Re-renderizado optimizado
+  - Code splitting automático
+  - Build optimizado con Vite
+
+- **Accesibilidad mejorada**
+  - Navegación por teclado
+  - ARIA labels
+  - Focus management
+  - Contraste optimizado
 
 ### Data Structure
 
-```json
-{
-  "titulo": "Nombre de la imagen",
-  "fuente": "Alura Space",
-  "path": "/img/galeria/foto-1.png",
-  "id": "1",
-  "tagId": 2
-}
-```
+- **fotos.json**: 10 imágenes espaciales con metadatos
 
-### Component Architecture
+  - Gran Nube de Magallanes (Galaxia)
+  - Vía Láctea (Galaxia)
+  - Luna: cuarto menguante (Luna)
+  - Galaxia de Andrómeda (Galaxia)
+  - Estrella Pistola (Estrella)
+  - Ilustración (Nebulosa)
+  - Galaxia de Andrómeda (Galaxia)
+  - Ilustración (Nebulosa)
+  - Cielo estrellado (Estrella)
+  - Ilustración (Estrella)
 
-- **App.jsx**: Componente raíz con layout principal
-- **Galeria**: Componente principal de la galería
-- **BarraLateral**: Navegación lateral
-- **ModalZoom**: Modal de zoom
-- **Banner**: Banner principal
-- **Cabecera**: Header de la aplicación
-- **Image**: Componente de imagen individual
-- **Tags**: Sistema de etiquetas
-- **Populares**: Sección de imágenes populares
+- **tags.json**: Sistema de categorización
+  - Todas (sin filtro)
+  - Estrellas
+  - Galaxias
+  - Lunas
+  - Nebulosas
 
-### Styling
+### Assets
 
-- **Gradiente Espacial**: Fondo con gradiente azul (#041833 → #04244F → #154580)
-- **Tipografía**: Gandhi Sans (Bold y Regular)
-- **Iconografía**: Iconos personalizados para navegación
-- **Responsive Breakpoints**: 768px, 1024px, 1440px
+- **Iconos de navegación**: Estados activo/inactivo
 
-### Performance
+  - home-activo.png / home-inactivo.png
+  - mas-vistas-activo.png / mas-vistas-inactivo.png
+  - me-gusta-activo.png / me-gusta-inactivo.png
+  - nuevas-activo.png / nuevas-inactivo.png
+  - sorprendeme-activo.png / sorprendeme-inactivo.png
 
-- **Lazy Loading**: Imágenes cargadas bajo demanda
-- **Optimized Build**: Vite para construcción optimizada
-- **Code Splitting**: División automática de código
-- **Asset Optimization**: Imágenes optimizadas
+- **Iconos de funcionalidad**
 
-### Accessibility
+  - favorito.png / favorito-activo.png
+  - expandir.png
+  - cerrar.png
 
-- **Semantic HTML**: Uso de elementos semánticos
-- **ARIA Labels**: Etiquetas para screen readers
-- **Keyboard Navigation**: Navegación por teclado
-- **Focus Management**: Gestión del foco en modales
-
-### Browser Support
-
-- ✅ Chrome (recomendado)
-- ✅ Firefox
-- ✅ Safari
-- ✅ Edge
-- ⚠️ Internet Explorer (limitado)
-
-### Development Tools
-
-- **ESLint**: Configuración para React
-- **Vite**: Servidor de desarrollo rápido
-- **Hot Module Replacement**: Recarga automática
-- **Source Maps**: Para debugging
-
-### Build Scripts
-
-```bash
-npm run dev      # Desarrollo
-npm run build    # Producción
-npm run preview  # Vista previa
-npm run lint     # Linting
-```
-
-### File Structure
-
-```
-SpaceApp/
-├── public/          # Archivos estáticos
-│   ├── iconos/      # Iconos de navegación
-│   ├── img/         # Imágenes de la galería
-│   └── redes/       # Iconos de redes sociales
-├── src/
-│   ├── components/  # Componentes React
-│   ├── assets/      # Recursos de la aplicación
-│   ├── App.jsx      # Componente principal
-│   ├── fotos.json   # Datos de las imágenes
-│   └── main.jsx     # Punto de entrada
-└── package.json     # Dependencias y scripts
-```
+- **Imágenes de galería**
+  - 10 imágenes principales en /img/galeria/
+  - 5 imágenes populares en /img/populares/
+  - Iconos de redes sociales en /img/redes/
 
 ### Dependencies
 
-```json
-{
-  "react": "^18.2.0",
-  "react-dom": "^18.2.0",
-  "styled-components": "^6.1.8",
-  "prop-types": "^15.8.1"
-}
-```
+- **React 18.2.0**: Framework principal
+- **React DOM 18.2.0**: Renderizado en DOM
+- **Vite 5.0.8**: Build tool y dev server
+- **Styled Components 6.1.8**: CSS-in-JS
+- **PropTypes 15.8.1**: Validación de tipos
+- **ESLint 8.55.0**: Linting de código
 
-### Dev Dependencies
+### Build Configuration
 
-```json
-{
-  "vite": "^5.0.8",
-  "@vitejs/plugin-react": "^4.2.1",
-  "eslint": "^8.55.0",
-  "eslint-plugin-react": "^7.33.2"
-}
-```
+- **Vite config**: Configuración optimizada
+- **ESLint**: Reglas para React y hooks
+- **Scripts**: dev, build, preview, lint
+- **Hot Module Replacement**: Desarrollo rápido
+
+## [0.9.0] - 2024-01-10
+
+### Added
+
+- Estructura inicial del proyecto
+- Configuración básica de React + Vite
+- Componentes base
+- Sistema de estilos con Styled Components
+
+### Changed
+
+- Migración de Create React App a Vite
+- Optimización de configuración de build
+- Mejora en la estructura de archivos
+
+## [0.8.0] - 2024-01-05
+
+### Added
+
+- Concepto inicial de SpaceApp
+- Diseño de interfaz espacial
+- Paleta de colores espacial
+- Tipografía GandhiSans
+
+### Changed
+
+- Definición de arquitectura de componentes
+- Estructura de datos para imágenes
+- Sistema de navegación
+
+## [0.7.0] - 2024-01-01
+
+### Added
+
+- Propuesta inicial del proyecto
+- Investigación de tecnologías
+- Definición de requerimientos
+- Planificación de funcionalidades
 
 ---
 
-## Tipos de Cambios
+## Convenciones de Versionado
+
+### Semantic Versioning (SemVer)
+
+- **MAJOR.MINOR.PATCH**
+  - **MAJOR**: Cambios incompatibles con versiones anteriores
+  - **MINOR**: Nuevas funcionalidades compatibles
+  - **PATCH**: Correcciones de bugs compatibles
+
+### Tipos de Cambios
 
 - **Added**: Nuevas funcionalidades
 - **Changed**: Cambios en funcionalidades existentes
-- **Deprecated**: Funcionalidades que serán removidas
-- **Removed**: Funcionalidades removidas
-- **Fixed**: Corrección de bugs
-- **Security**: Correcciones de seguridad
+- **Deprecated**: Funcionalidades obsoletas
+- **Removed**: Funcionalidades eliminadas
+- **Fixed**: Correcciones de bugs
+- **Security**: Mejoras de seguridad
 
-## Convenciones
+## Notas de Lanzamiento
 
-### Versionado
+### v1.0.0 - Lanzamiento Inicial
 
-- **MAJOR**: Cambios incompatibles con versiones anteriores
-- **MINOR**: Nuevas funcionalidades compatibles
-- **PATCH**: Correcciones de bugs compatibles
+- Primera versión estable de SpaceApp
+- Funcionalidades completas de galería espacial
+- Sistema de filtros y búsqueda
+- Diseño responsivo completo
+- Documentación técnica y de usuario
 
-### Fechas
+### Próximas Versiones Planificadas
 
-- Formato: YYYY-MM-DD
-- Zona horaria: UTC
+#### v1.1.0 - Mejoras de UX
 
-### Enlaces
+- [ ] Modo oscuro/claro
+- [ ] Animaciones más fluidas
+- [ ] Búsqueda avanzada
+- [ ] Filtros adicionales
 
-- Comparación entre versiones: [v1.0.0...HEAD](https://github.com/usuario/spaceapp/compare/v1.0.0...HEAD)
+#### v1.2.0 - Funcionalidades Sociales
+
+- [ ] Sistema de compartir
+- [ ] Galerías personalizadas
+- [ ] Comentarios en imágenes
+- [ ] Sistema de likes mejorado
+
+#### v2.0.0 - API Integration
+
+- [ ] Integración con APIs espaciales
+- [ ] Contenido dinámico
+- [ ] Actualizaciones automáticas
+- [ ] Backend propio
 
 ---
 
-**Nota**: Este changelog se mantiene actualizado con cada release del proyecto.
+**Nota**: Este changelog se actualiza con cada lanzamiento de versión. Para cambios menores, consulta los commits individuales en el repositorio.

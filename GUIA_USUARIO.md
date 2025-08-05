@@ -2,228 +2,298 @@
 
 ## 🚀 Bienvenido a SpaceApp
 
-SpaceApp es una galería interactiva de imágenes del espacio que te permite explorar el universo a través de una interfaz moderna y fácil de usar.
+SpaceApp es una galería interactiva de imágenes del espacio que te permite explorar el universo a través de una interfaz moderna y fácil de usar. Esta guía te ayudará a aprovechar al máximo todas las funcionalidades de la aplicación.
 
-## 📱 Cómo Usar la Aplicación
+## 📱 Interfaz Principal
 
-### 🏠 Página Principal
+### Elementos de la Pantalla
 
-Al abrir SpaceApp, verás:
+1. **Cabecera (Header)**
 
-1. **Header**: Logo y navegación principal
-2. **Barra Lateral**: Menú de navegación con diferentes categorías
-3. **Banner**: Título principal "La galería más completa del espacio"
-4. **Galería**: Grid de imágenes espaciales
-5. **Sección Popular**: Imágenes más vistas
+   - Logo de SpaceApp
+   - Campo de búsqueda para filtrar imágenes
 
-### 🧭 Navegación
+2. **Barra Lateral (Sidebar)**
 
-#### Barra Lateral
+   - Menú de navegación con diferentes categorías
+   - Iconos que cambian según el estado activo/inactivo
 
-La barra lateral contiene las siguientes opciones:
+3. **Área Principal**
 
-- **🏠 Inicio**: Vista principal de la galería
-- **👁️ Más visitados**: Imágenes con más visualizaciones
-- **❤️ Más Me Gusta**: Imágenes más populares
-- **🆕 Nuevas**: Contenido recientemente agregado
-- **🎲 Sorpréndame**: Selección aleatoria de imágenes
+   - Banner con información
+   - Galería de imágenes
+   - Sistema de filtros por tags
 
-#### Cómo Navegar
-
-1. Haz clic en cualquier opción de la barra lateral
-2. Los iconos cambian de estado (activo/inactivo) según la sección
-3. El contenido se actualiza automáticamente
-
-### 🖼️ Galería de Imágenes
-
-#### Visualización
-
-- Las imágenes se muestran en un grid responsivo
-- Cada imagen muestra:
-  - Título de la imagen
-  - Fuente (Alura Space)
-  - Categoría (tag)
-
-#### Interacción con Imágenes
-
-1. **Hacer Zoom**: Haz clic en cualquier imagen para verla en tamaño completo
-2. **Cerrar Zoom**: Haz clic en el botón "X" o presiona ESC
-3. **Navegación**: Usa las flechas del teclado para navegar entre imágenes
-
-### 🏷️ Sistema de Tags
-
-Las imágenes están categorizadas por tags:
-
-- **⭐ Estrellas**: Imágenes de estrellas y constelaciones
-- **🌌 Galaxias**: Galaxias y nebulosas
-- **🌙 Luna**: Fases lunares y detalles lunares
-- **🎨 Ilustraciones**: Arte espacial y conceptos
-
-#### Filtrar por Tags
-
-1. Encuentra la sección de tags en la parte superior de la galería
-2. Haz clic en un tag para filtrar las imágenes
-3. Haz clic en "Todos" para ver todas las imágenes
-
-### 📱 Diseño Responsivo
-
-SpaceApp se adapta a diferentes dispositivos:
-
-#### Desktop (1024px+)
-
-- Barra lateral fija a la izquierda
-- Galería principal a la derecha
-- Layout horizontal completo
-
-#### Tablet (768px - 1024px)
-
-- Barra lateral se convierte en menú horizontal
-- Galería ocupa todo el ancho
-- Navegación optimizada para touch
-
-#### Mobile (< 768px)
-
-- Layout vertical completo
-- Menú compacto
-- Imágenes optimizadas para pantallas pequeñas
+4. **Pie de Página**
+   - Información adicional y enlaces
 
 ## 🎯 Funcionalidades Principales
 
-### Modal de Zoom
+### 🔍 Búsqueda de Imágenes
 
-- **Activación**: Clic en cualquier imagen
-- **Características**:
-  - Overlay oscuro
-  - Imagen centrada
-  - Botón de cierre
-  - Navegación por teclado
+**Cómo usar la búsqueda:**
 
-### Búsqueda y Filtros
+1. Localiza el campo de búsqueda en la parte superior
+2. Escribe el nombre de la imagen que buscas
+3. Los resultados se filtran automáticamente en tiempo real
+4. Para limpiar la búsqueda, borra el texto del campo
 
-- **Por Tags**: Filtra por categorías específicas
-- **Por Popularidad**: Ve las imágenes más vistas
-- **Por Favoritos**: Accede a tus imágenes favoritas
+**Ejemplos de búsqueda:**
 
-### Interactividad
+- "Galaxia" - Muestra todas las galaxias
+- "Luna" - Encuentra imágenes lunares
+- "Estrella" - Filtra estrellas y constelaciones
 
-- **Hover Effects**: Efectos al pasar el mouse
-- **Transiciones**: Animaciones suaves
-- **Estados Activos**: Indicadores visuales claros
+### 🏷️ Filtros por Categorías
 
-## ⌨️ Atajos de Teclado
+**Categorías disponibles:**
 
-| Tecla   | Función                         |
-| ------- | ------------------------------- |
-| `ESC`   | Cerrar modal de zoom            |
-| `←`     | Imagen anterior (en modal)      |
-| `→`     | Imagen siguiente (en modal)     |
-| `Tab`   | Navegación por elementos        |
-| `Enter` | Activar elementos seleccionados |
+- **Todas**: Muestra todas las imágenes (sin filtro)
+- **Estrellas**: Imágenes de estrellas y constelaciones
+- **Galaxias**: Galaxias y nebulosas
+- **Lunas**: Imágenes de la luna y satélites
+- **Nebulosas**: Nebulosas y formaciones estelares
+
+**Cómo usar los filtros:**
+
+1. Localiza la sección de tags debajo del banner
+2. Haz clic en la categoría que te interesa
+3. Las imágenes se filtran automáticamente
+4. Puedes combinar filtros con búsqueda por texto
+
+### 🖼️ Visualización de Imágenes
+
+**Vista de Galería:**
+
+- Las imágenes se muestran en un grid responsivo
+- Cada imagen muestra su título y fuente
+- Los botones de favorito aparecen como corazones
+
+**Zoom Modal:**
+
+1. Haz clic en cualquier imagen para abrir el modal
+2. La imagen se amplía en pantalla completa
+3. Aparece información detallada (título, fuente)
+4. Puedes marcar como favorito desde el modal
+5. Para cerrar: haz clic en la X, en el fondo oscuro, o presiona Escape
+
+### ❤️ Sistema de Favoritos
+
+**Cómo marcar favoritos:**
+
+1. Busca el icono de corazón en cualquier imagen
+2. Haz clic para marcar/desmarcar como favorito
+3. El corazón se llena cuando está marcado
+4. También puedes marcar favoritos desde el modal de zoom
+
+**Gestión de favoritos:**
+
+- Los favoritos se mantienen durante la sesión
+- Puedes filtrar por favoritos usando la barra lateral
+- El estado se sincroniza entre la galería y el modal
+
+## 🧭 Navegación Lateral
+
+### Menú de Categorías
+
+**Inicio:**
+
+- Vista principal de la galería
+- Muestra todas las imágenes disponibles
+- Estado activo por defecto
+
+**Más Visitados:**
+
+- Imágenes con mayor número de visualizaciones
+- Contenido popular y destacado
+- Actualización automática
+
+**Más Me Gusta:**
+
+- Imágenes más populares según "me gusta"
+- Contenido favorito de la comunidad
+- Ranking basado en interacciones
+
+**Nuevas:**
+
+- Contenido recientemente agregado
+- Imágenes más actuales
+- Actualizaciones frecuentes
+
+**Sorpréndeme:**
+
+- Selección aleatoria de imágenes
+- Descubre contenido nuevo
+- Función de exploración
+
+### Estados Visuales
+
+**Iconos Activos:**
+
+- Color más brillante
+- Indica la categoría seleccionada
+- Navegación clara
+
+**Iconos Inactivos:**
+
+- Color más tenue
+- Categorías disponibles
+- Transición suave al activar
+
+## 📱 Experiencia Responsiva
+
+### Desktop (>1024px)
+
+- **Layout**: Sidebar fijo + contenido principal
+- **Navegación**: Menú lateral completo
+- **Galería**: Grid de múltiples columnas
+- **Modal**: Tamaño completo optimizado
+
+### Tablet (768px-1024px)
+
+- **Layout**: Sidebar vertical + contenido
+- **Navegación**: Menú compacto
+- **Galería**: Grid adaptativo
+- **Modal**: Tamaño medio
+
+### Mobile (<768px)
+
+- **Layout**: Vertical optimizado
+- **Navegación**: Menú hamburguesa (futuro)
+- **Galería**: Grid de 1-2 columnas
+- **Modal**: Pantalla completa
 
 ## 🎨 Características Visuales
 
-### Paleta de Colores
+### Diseño Espacial
 
-- **Fondo**: Gradiente azul espacial
-- **Elementos**: Blancos y grises para contraste
-- **Acentos**: Azules y celestes para elementos interactivos
+- **Fondo**: Gradiente azul que simula el espacio
+- **Colores**: Paleta espacial (azules, negros)
+- **Tipografía**: GandhiSans para mejor legibilidad
+- **Iconos**: Diseño consistente y moderno
 
-### Tipografía
+### Interacciones
 
-- **Títulos**: Gandhi Sans Bold
-- **Texto**: Gandhi Sans Regular
-- **Jerarquía**: Tamaños claros y legibles
+- **Hover Effects**: Transiciones suaves en botones
+- **Active States**: Feedback visual en clics
+- **Focus States**: Accesibilidad mejorada
+- **Transiciones**: Animaciones fluidas
 
-### Iconografía
+## 🔧 Consejos de Uso
 
-- **Navegación**: Iconos descriptivos
-- **Estados**: Iconos activos/inactivos
-- **Acciones**: Botones con iconos claros
+### Optimización de Búsqueda
 
-## 🔧 Solución de Problemas
+1. **Usa palabras específicas**: "Galaxia" en lugar de "espacio"
+2. **Combina filtros**: Búsqueda + categoría para resultados precisos
+3. **Limpia filtros**: Usa "Todas" para resetear
+
+### Navegación Eficiente
+
+1. **Explora categorías**: Usa la barra lateral para descubrir contenido
+2. **Usa "Sorpréndeme"**: Para contenido aleatorio
+3. **Favoritos**: Marca contenido que te interese para acceso rápido
+
+### Experiencia de Zoom
+
+1. **Información completa**: El modal muestra detalles adicionales
+2. **Favoritos desde modal**: Marca sin salir del zoom
+3. **Navegación rápida**: Múltiples formas de cerrar el modal
+
+## 🚀 Funcionalidades Avanzadas
+
+### Combinación de Filtros
+
+- **Búsqueda + Tags**: Filtra por texto y categoría simultáneamente
+- **Resultados dinámicos**: Los filtros se aplican en tiempo real
+- **Reset automático**: Cambiar categoría limpia la búsqueda
+
+### Gestión de Estado
+
+- **Persistencia**: Los favoritos se mantienen durante la sesión
+- **Sincronización**: Estado consistente entre componentes
+- **Performance**: Filtrado optimizado para grandes cantidades
+
+### Accesibilidad
+
+- **Navegación por teclado**: Usa Tab para navegar
+- **Screen readers**: Etiquetas ARIA incluidas
+- **Contraste**: Colores optimizados para legibilidad
+- **Focus management**: Gestión adecuada del foco
+
+## 🆘 Solución de Problemas
 
 ### Problemas Comunes
 
-#### La aplicación no carga
+**La búsqueda no funciona:**
 
-1. Verifica tu conexión a internet
-2. Recarga la página (F5)
-3. Limpia el caché del navegador
+- Verifica que escribiste correctamente
+- Intenta con términos más específicos
+- Limpia el campo y vuelve a intentar
 
-#### Las imágenes no se muestran
+**Las imágenes no cargan:**
 
-1. Verifica que JavaScript esté habilitado
-2. Intenta con otro navegador
-3. Revisa la consola del navegador (F12)
+- Verifica tu conexión a internet
+- Recarga la página
+- Limpia el caché del navegador
 
-#### El modal no funciona
+**El modal no se abre:**
 
-1. Asegúrate de hacer clic en la imagen
-2. Verifica que no haya bloqueadores de pop-ups
-3. Intenta con otro navegador
+- Asegúrate de hacer clic en la imagen
+- Verifica que JavaScript esté habilitado
+- Intenta con otra imagen
 
-#### Problemas de rendimiento
+**Los filtros no responden:**
 
-1. Cierra otras pestañas del navegador
-2. Actualiza tu navegador
-3. Limpia el caché
+- Haz clic directamente en los tags
+- Verifica que no haya búsqueda activa
+- Usa "Todas" para resetear
 
 ### Navegadores Soportados
 
-- ✅ Chrome (recomendado)
-- ✅ Firefox
-- ✅ Safari
-- ✅ Edge
-- ⚠️ Internet Explorer (limitado)
+- **Chrome**: Versión 90 o superior
+- **Firefox**: Versión 88 o superior
+- **Safari**: Versión 14 o superior
+- **Edge**: Versión 90 o superior
+
+### Requisitos Técnicos
+
+- **JavaScript**: Habilitado
+- **Cookies**: Habilitados para funcionalidad completa
+- **Resolución mínima**: 320px de ancho
+- **Conexión**: Internet para cargar imágenes
 
 ## 📞 Soporte
 
+### Recursos de Ayuda
+
+- **Documentación técnica**: Para desarrolladores
+- **Issues**: Reportar problemas en GitHub
+- **Comunidad**: Foros de desarrollo
+
 ### Contacto
 
-Si encuentras problemas o tienes sugerencias:
-
 - **Email**: soporte@spaceapp.com
-- **GitHub**: [Issues del proyecto]
-- **Documentación**: [Enlace a docs]
+- **GitHub**: Issues y Pull Requests
+- **Documentación**: Guías y tutoriales
 
-### Reportar Bugs
+## 🔄 Actualizaciones
 
-Al reportar un problema, incluye:
+### Nuevas Funcionalidades
 
-1. Navegador y versión
-2. Sistema operativo
-3. Pasos para reproducir
-4. Captura de pantalla (si es posible)
+- **Filtros avanzados**: Más opciones de búsqueda
+- **Galería personalizada**: Crear colecciones propias
+- **Compartir**: Funcionalidad de compartir imágenes
+- **Descargas**: Descargar imágenes en alta calidad
 
-## 🆕 Actualizaciones
+### Mejoras Planificadas
 
-### Versión Actual
-
-- **v1.0.0**: Lanzamiento inicial
-- **Características**: Galería básica, modal de zoom, navegación
-
-### Próximas Funcionalidades
-
-- [ ] Búsqueda avanzada
-- [ ] Favoritos personalizados
-- [ ] Descarga de imágenes
-- [ ] Modo oscuro/claro
-- [ ] Galería en modo presentación
-
-## 📚 Recursos Adicionales
-
-### Enlaces Útiles
-
-- [Documentación Técnica](./DOCUMENTACION_TECNICA.md)
-- [Guía de Desarrollo](./README.md)
-- [API de Imágenes Espaciales](https://api.nasa.gov/)
-
-### Comunidad
-
-- [Foro de Usuarios](https://forum.spaceapp.com)
-- [Discord](https://discord.gg/spaceapp)
-- [Twitter](https://twitter.com/spaceapp)
+- **Modo oscuro**: Alternativa de tema
+- **Animaciones**: Transiciones más fluidas
+- **Búsqueda avanzada**: Filtros por fecha, tamaño, etc.
+- **Responsive mejorado**: Mejor experiencia móvil
 
 ---
 
-**¡Disfruta explorando el universo con SpaceApp!** 🌌✨
+**¡Disfruta explorando el universo con SpaceApp!**
+
+_Esta guía se actualiza regularmente con nuevas funcionalidades y mejoras._

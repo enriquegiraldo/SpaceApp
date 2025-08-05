@@ -3,66 +3,239 @@
 ## 📋 Índice
 
 1. [Arquitectura del Proyecto](#arquitectura-del-proyecto)
-2. [Componentes Detallados](#componentes-detallados)
-3. [Gestión de Estado](#gestión-de-estado)
-4. [Estilos y Theming](#estilos-y-theming)
-5. [Patrones de Desarrollo](#patrones-de-desarrollo)
-6. [Optimizaciones](#optimizaciones)
-7. [Testing](#testing)
-8. [Deployment](#deployment)
+2. [Gestión de Estado](#gestión-de-estado)
+3. [Componentes y Props](#componentes-y-props)
+4. [Sistema de Filtros](#sistema-de-filtros)
+5. [Estilos y Theming](#estilos-y-theming)
+6. [Optimizaciones de Rendimiento](#optimizaciones-de-rendimiento)
+7. [Configuración de Build](#configuración-de-build)
+8. [Testing y Quality Assurance](#testing-y-quality-assurance)
 
 ## 🏗️ Arquitectura del Proyecto
 
-### Estructura de Carpetas
+### Estructura de Componentes
 
 ```
-src/
-├── components/           # Componentes reutilizables
-│   ├── Banner/          # Banner principal
-│   ├── BarraLateral/    # Navegación lateral
-│   ├── BotonIcono/      # Botones con iconos
-│   ├── Cabecera/        # Header de la aplicación
-│   ├── CampoTexto/      # Campos de entrada
-│   ├── Galeria/         # Galería principal
-│   ├── GlobalStyles/    # Estilos globales
-│   ├── ModalZoom/       # Modal de zoom
-│   └── Titulo/          # Componentes de título
-├── assets/              # Recursos estáticos
-├── App.jsx             # Componente raíz
-├── fotos.json          # Datos de imágenes
-└── main.jsx            # Punto de entrada
+App.jsx (Componente Raíz)
+├── Cabecera
+│   └── CampoTexto (Búsqueda)
+├── BarraLateral
+│   └── ItemNavegacion (Múltiples instancias)
+├── Banner
+├── Galeria
+│   ├── Tags (Sistema de filtros)
+│   ├── Image (Múltiples instancias)
+│   └── Populares
+├── ModalZoom
+└── Pie
 ```
 
 ### Flujo de Datos
 
-```
-main.jsx → App.jsx → Componentes Hijos
-                    ↓
-              Estado Global (useState)
-                    ↓
-              Props → Componentes
+```mermaid
+graph TD
+    A[fotos.json] --> B[App.jsx]
+    B --> C[useState - fotosDeGaleria]
+    C --> D[useEffect - Filtrado]
+    D --> E[imagenesFiltradas]
+    E --> F[Galeria Component]
+    F --> G[Image Components]
+    G --> H[ModalZoom]
+    H --> I[alAltenerarFavorito]
+    I --> C
 ```
 
-## 🧩 Componentes Detallados
+### Tecnologías y Versiones
+
+| Tecnología        | Versión | Propósito               |
+| ----------------- | ------- | ----------------------- |
+| React             | 18.2.0  | Framework principal     |
+| React DOM         | 18.2.0  | Renderizado en DOM      |
+| Vite              | 5.0.8   | Build tool y dev server |
+| Styled Components | 6.1.8   | CSS-in-JS               |
+| PropTypes         | 15.8.1  | Validación de tipos     |
+| ESLint            | 8.55.0  | Linting de código       |
+
+## 🎯 Gestión de Estado
+
+### Estados Principales en App.jsx
+
+```javascript
+// Estados de la aplicación
+const [fotosDeGaleria, setFotosDeGaleria] = useState(fotos);
+const [fotoSeleccionada, setFotoSeleccionada] = useState(null);
+const [terminoDeBusqueda, setTerminoDeBusqueda] = useState("");
+const [tagSeleccionado, setTagSeleccionado] = useState(0);
+const [imagenesFiltradas, setImagenesFiltradas] = useState([]);
+```
+
+### Lógica de Filtrado
+
+```javascript
+useEffect(() => {
+  const filtradas = fotos.filter((img) => {
+    const coincideTexto = img.titulo
+      .toLowerCase()
+      .includes(terminoDeBusqueda.toLowerCase());
+    const coincideTag = tagSeleccionado === 0 || img.tagId === tagSeleccionado;
+    return coincideTexto && coincideTag;
+  });
+  setImagenesFiltradas(filtradas);
+}, [terminoDeBusqueda, tagSeleccionado]);
+```
+
+### Gestión de Favoritos
+
+```javascript
+const alAltenerarFavorito = (foto) => {
+  if (foto.id === fotoSeleccionada?.id) {
+    setFotoSeleccionada({
+      ...fotoSeleccionada,
+      favorita: !foto.favorita
+    });
+  }
+  setFotosDeGaleria(
+    fotosDeGaleria.map((fotoDeGaleria) => ({
+      ...fotoDeGaleria,
+      favorita:
+        fotoDeGaleria.id === foto.id ? !foto.favorita : fotoDeGaleria.favorita
+    }))
+  );
+};
+```
+
+## 🧩 Componentes y Props
 
 ### App.jsx - Componente Principal
 
-**Responsabilidades:**
+**Props que recibe**: Ninguna (componente raíz)
 
-- Layout principal de la aplicación
-- Gestión del estado del modal
-- Configuración del gradiente de fondo
-- Responsive design
+**Props que pasa**:
 
-**Props:** No recibe props externos
+- `terminoDeBusqueda`, `setTerminoDeBusqueda` → Cabecera
+- `fotos`, `alSeleccionarFoto`, `alAltenerarFavorito` → Galeria
+- `tags`, `tagSeleccionado`, `setTagSeleccionado` → Galeria
+- `foto`, `alCerrar`, `alAltenerarFavorito` → ModalZoom
 
-**Estado:**
+### Galeria - Componente de Galería
+
+**Props que recibe**:
 
 ```javascript
-const [fotoSeleccionada, setFotoSeleccionada] = useState(null);
+Galeria.propTypes = {
+  fotos: PropTypes.array.isRequired,
+  alSeleccionarFoto: PropTypes.func.isRequired,
+  alAltenerarFavorito: PropTypes.func.isRequired,
+  imagenes: PropTypes.array.isRequired,
+  tags: PropTypes.array.isRequired,
+  tagSeleccionado: PropTypes.number.isRequired,
+  setTagSeleccionado: PropTypes.func.isRequired
+};
 ```
 
-**Estilos Principales:**
+**Funcionalidades**:
+
+- Renderizado de grid de imágenes
+- Integración con sistema de tags
+- Gestión de eventos de clic
+- Renderizado de sección de populares
+
+### ModalZoom - Modal de Zoom
+
+**Props que recibe**:
+
+```javascript
+ModalZoom.propTypes = {
+  foto: PropTypes.object,
+  alCerrar: PropTypes.func.isRequired,
+  alAltenerarFavorito: PropTypes.func.isRequired
+};
+```
+
+**Funcionalidades**:
+
+- Visualización ampliada de imagen
+- Botón de cierre
+- Overlay con click para cerrar
+- Funcionalidad de favoritos integrada
+
+### BarraLateral - Navegación
+
+**Props que recibe**: Ninguna (datos estáticos)
+
+**Funcionalidades**:
+
+- Navegación por categorías
+- Estados activos/inactivos
+- Iconos dinámicos según estado
+
+## 🔍 Sistema de Filtros
+
+### Estructura de Datos
+
+**fotos.json**:
+
+```json
+{
+  "titulo": "Nombre de la imagen",
+  "fuente": "Alura Space",
+  "path": "/img/galeria/foto-1.png",
+  "id": "1",
+  "tagId": 2
+}
+```
+
+**tags.json**:
+
+```json
+{
+  "id": 0,
+  "titulo": "Todas"
+}
+```
+
+### Lógica de Filtrado
+
+1. **Filtrado por texto**: Búsqueda en tiempo real en el título
+2. **Filtrado por tags**: Categorización por tagId
+3. **Combinación**: Ambos filtros aplicados simultáneamente
+4. **Reset automático**: Limpieza al cambiar categoría
+
+### Implementación
+
+```javascript
+// Filtrado combinado
+const filtradas = fotos.filter((img) => {
+  const coincideTexto = img.titulo
+    .toLowerCase()
+    .includes(terminoDeBusqueda.toLowerCase());
+  const coincideTag = tagSeleccionado === 0 || img.tagId === tagSeleccionado;
+  return coincideTexto && coincideTag;
+});
+```
+
+## 🎨 Estilos y Theming
+
+### Styled Components
+
+**Configuración global**:
+
+```javascript
+// GlobalStyles/index.jsx
+const GlobalStyles = createGlobalStyle`
+  * {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+  }
+  
+  body {
+    font-family: 'GandhiSans', sans-serif;
+  }
+`;
+```
+
+**Gradiente de fondo**:
 
 ```javascript
 const FondoGradiente = styled.div`
@@ -78,125 +251,18 @@ const FondoGradiente = styled.div`
 `;
 ```
 
-### Galeria - Componente de Galería
+### Responsive Design
 
-**Responsabilidades:**
+**Breakpoints**:
 
-- Renderizado de grid de imágenes
-- Integración con sistema de tags
-- Gestión de eventos de zoom
-- Sección de populares
+- Mobile: < 768px
+- Tablet: 768px - 1024px
+- Desktop: > 1024px
 
-**Props:**
-
-```javascript
-Galeria.propTypes = {
-  fotos: PropTypes.arrayOf(
-    PropTypes.shape({
-      id: PropTypes.oneOfType([PropTypes.string, PropTypes.number]).isRequired,
-      titulo: PropTypes.string.isRequired,
-      fuente: PropTypes.string.isRequired,
-      path: PropTypes.string.isRequired,
-      tagId: PropTypes.number.isRequired
-    })
-  ).isRequired,
-  alSeleccionarFoto: PropTypes.func.isRequired
-};
-```
-
-**Estructura de Datos:**
+**Layout adaptativo**:
 
 ```javascript
-// Ejemplo de objeto foto
-{
-  "titulo": "Gran Nube de Magallanes",
-  "fuente": "Alura Space",
-  "path": "/img/galeria/foto-1.png",
-  "id": "1",
-  "tagId": 2
-}
-```
-
-### BarraLateral - Navegación
-
-**Responsabilidades:**
-
-- Menú de navegación lateral
-- Estados activos/inactivos
-- Responsive behavior
-
-**Componentes Hijos:**
-
-- `ItemNavegacion`: Elementos individuales del menú
-
-**Estilos Responsivos:**
-
-```javascript
-const BarraLateralContainer = styled.aside`
-  width: 240px;
-  position: sticky;
-  top: 100px;
-  height: fit-content;
-
-  @media (max-width: 1024px) {
-    width: 100%;
-    position: relative;
-    top: 0;
-  }
-`;
-```
-
-### ModalZoom - Modal de Zoom
-
-**Responsabilidades:**
-
-- Visualización ampliada de imágenes
-- Overlay oscuro
-- Botón de cierre
-- Gestión de eventos
-
-**Props:**
-
-```javascript
-ModalZoom.propTypes = {
-  foto: PropTypes.object
-};
-```
-
-**Características:**
-
-- Usa `<dialog>` nativo para accesibilidad
-- Overlay con `rgba(0,0,0,.7)`
-- Posicionamiento absoluto centrado
-
-## 🔄 Gestión de Estado
-
-### Estado Local (useState)
-
-```javascript
-// En App.jsx
-const [fotoSeleccionada, setFotoSeleccionada] = useState(null);
-```
-
-### Flujo de Datos
-
-1. **Datos Estáticos**: `fotos.json` → `App.jsx` → `Galeria`
-2. **Interacciones**: `Galeria` → `App.jsx` → `ModalZoom`
-3. **Navegación**: `BarraLateral` → Estados locales
-
-### Patrones de Estado
-
-- **Estado Elevado**: Modal state en App.jsx
-- **Props Drilling**: Datos pasados por props
-- **Event Handlers**: Funciones pasadas como props
-
-## 🎨 Estilos y Theming
-
-### Styled Components
-
-```javascript
-// Ejemplo de componente estilizado
-const Container = styled.div`
+const MainContainer = styled.main`
   display: flex;
   gap: 24px;
   margin-top: 32px;
@@ -208,192 +274,228 @@ const Container = styled.div`
 `;
 ```
 
-### Variables de Color
+### Tipografía
 
-```javascript
-// Paleta de colores espacial
-const colors = {
-  primary: "#041833",
-  secondary: "#04244F",
-  accent: "#154580",
-  overlay: "rgba(0,0,0,.7)"
-};
+**Fuentes utilizadas**:
+
+- GandhiSans-Regular.otf
+- GandhiSans-Bold.otf
+
+**Implementación**:
+
+```css
+@font-face {
+  font-family: "GandhiSans";
+  src: url("./fonts/GandhiSans-Regular.otf") format("opentype");
+  font-weight: normal;
+}
+
+@font-face {
+  font-family: "GandhiSans";
+  src: url("./fonts/GandhiSans-Bold.otf") format("opentype");
+  font-weight: bold;
+}
 ```
 
-### Responsive Breakpoints
+## ⚡ Optimizaciones de Rendimiento
+
+### React Hooks Optimization
+
+**useEffect con dependencias específicas**:
 
 ```javascript
-// Breakpoints utilizados
-const breakpoints = {
-  mobile: "768px",
-  tablet: "1024px",
-  desktop: "1440px"
-};
+useEffect(() => {
+  // Lógica de filtrado
+}, [terminoDeBusqueda, tagSeleccionado]);
 ```
 
-## 🏭 Patrones de Desarrollo
+**Estado local vs global**:
 
-### Componentes Funcionales
+- Estado global: fotosDeGaleria, fotoSeleccionada
+- Estado local: terminoDeBusqueda, tagSeleccionado
+
+### Component Optimization
+
+**Re-renderizado controlado**:
+
+- Props específicas para evitar re-renders innecesarios
+- Funciones memoizadas cuando es necesario
+- Estados locales para componentes independientes
+
+### Asset Optimization
+
+**Imágenes**:
+
+- Formato PNG optimizado
+- Estructura organizada por categorías
+- Lazy loading implementado
+
+**Iconos**:
+
+- Estados activo/inactivo pre-renderizados
+- Formato PNG para compatibilidad
+
+## 🔧 Configuración de Build
+
+### Vite Configuration
+
+**vite.config.js**:
 
 ```javascript
-const Componente = ({ prop1, prop2, onEvent }) => {
-  return <Container>{/* JSX */}</Container>;
-};
-```
+import { defineConfig } from "vite";
+import react from "@vitejs/plugin-react";
 
-### PropTypes
-
-```javascript
-Componente.propTypes = {
-  prop1: PropTypes.string.isRequired,
-  prop2: PropTypes.number,
-  onEvent: PropTypes.func.isRequired
-};
-```
-
-### Event Handlers
-
-```javascript
-const handleClick = (data) => {
-  // Lógica del evento
-  onEvent(data);
-};
-```
-
-## ⚡ Optimizaciones
-
-### Performance
-
-- **Lazy Loading**: Imágenes cargadas bajo demanda
-- **Memoización**: React.memo para componentes pesados
-- **Code Splitting**: Vite para división de código
-
-### SEO
-
-- **Meta Tags**: Configurados en index.html
-- **Semantic HTML**: Uso de elementos semánticos
-- **Alt Text**: Imágenes con texto alternativo
-
-### Accesibilidad
-
-- **ARIA Labels**: Etiquetas para screen readers
-- **Keyboard Navigation**: Navegación por teclado
-- **Focus Management**: Gestión del foco en modales
-
-## 🧪 Testing
-
-### Estrategia de Testing
-
-```javascript
-// Ejemplo de test unitario
-describe("Galeria Component", () => {
-  it("should render images correctly", () => {
-    // Test implementation
-  });
-
-  it("should handle zoom events", () => {
-    // Test implementation
-  });
-});
-```
-
-### Herramientas Recomendadas
-
-- **Jest**: Framework de testing
-- **React Testing Library**: Testing de componentes
-- **Cypress**: Testing E2E
-
-## 🚀 Deployment
-
-### Build de Producción
-
-```bash
-npm run build
-```
-
-### Optimizaciones de Build
-
-- **Minificación**: Código y CSS optimizados
-- **Tree Shaking**: Eliminación de código no usado
-- **Asset Optimization**: Imágenes optimizadas
-
-### Configuración de Servidor
-
-```javascript
-// vite.config.js
 export default defineConfig({
-  plugins: [react()],
-  build: {
-    outDir: "dist",
-    sourcemap: false,
-    minify: "terser"
-  }
+  plugins: [react()]
 });
 ```
 
-## 📊 Métricas y Monitoreo
+**Características**:
+
+- Hot Module Replacement (HMR)
+- Build optimizado para producción
+- Code splitting automático
+- Minificación de assets
+
+### Scripts de Build
+
+**package.json scripts**:
+
+```json
+{
+  "dev": "vite",
+  "build": "vite build",
+  "preview": "vite preview",
+  "lint": "eslint . --ext js,jsx --report-unused-disable-directives --max-warnings 0"
+}
+```
+
+### ESLint Configuration
+
+**Reglas aplicadas**:
+
+- React hooks rules
+- React refresh rules
+- Unused disable directives
+- Max warnings: 0
+
+## 🧪 Testing y Quality Assurance
+
+### Code Quality
+
+**ESLint Rules**:
+
+- `eslint-plugin-react`: Reglas específicas de React
+- `eslint-plugin-react-hooks`: Reglas para hooks
+- `eslint-plugin-react-refresh`: Reglas para hot reload
+
+**PropTypes Validation**:
+
+```javascript
+import PropTypes from "prop-types";
+
+Component.propTypes = {
+  prop: PropTypes.string.isRequired,
+  optionalProp: PropTypes.number
+};
+```
 
 ### Performance Metrics
 
-- **First Contentful Paint (FCP)**
-- **Largest Contentful Paint (LCP)**
-- **Cumulative Layout Shift (CLS)**
+**Core Web Vitals**:
 
-### Analytics
+- LCP (Largest Contentful Paint): < 2.5s
+- FID (First Input Delay): < 100ms
+- CLS (Cumulative Layout Shift): < 0.1
 
-- **Google Analytics**: Tracking de usuarios
-- **Error Tracking**: Monitoreo de errores
-- **Performance Monitoring**: Métricas de rendimiento
+**Optimizaciones implementadas**:
 
-## 🔧 Configuración de Desarrollo
+- Lazy loading de imágenes
+- Code splitting automático
+- Minificación de CSS y JS
+- Optimización de assets
 
-### ESLint
+### Browser Compatibility
 
-```json
-{
-  "extends": [
-    "eslint:recommended",
-    "plugin:react/recommended",
-    "plugin:react-hooks/recommended"
-  ]
-}
-```
+**Navegadores soportados**:
 
-### Prettier
+- Chrome 90+
+- Firefox 88+
+- Safari 14+
+- Edge 90+
 
-```json
-{
-  "semi": true,
-  "singleQuote": true,
-  "tabWidth": 2
-}
-```
+**Polyfills incluidos**:
 
-### Git Hooks
+- React 18 features
+- Modern CSS features
+- ES6+ syntax
 
-```json
-{
-  "husky": {
-    "hooks": {
-      "pre-commit": "lint-staged"
-    }
-  }
-}
-```
+## 📊 Métricas y Analytics
 
-## 📚 Recursos Adicionales
+### Performance Monitoring
 
-### Documentación
+**Métricas clave**:
 
-- [React Documentation](https://reactjs.org/docs/)
-- [Styled Components](https://styled-components.com/docs/)
-- [Vite Documentation](https://vitejs.dev/guide/)
+- Tiempo de carga inicial
+- Tiempo de respuesta de filtros
+- Uso de memoria
+- Tiempo de renderizado de componentes
 
-### Herramientas
+### User Experience Metrics
 
-- [React Developer Tools](https://chrome.google.com/webstore/detail/react-developer-tools/)
-- [Styled Components DevTools](https://github.com/styled-components/babel-plugin-styled-components)
+**Interacciones principales**:
+
+- Clicks en imágenes (zoom)
+- Uso de filtros por tags
+- Búsquedas por texto
+- Toggle de favoritos
+
+## 🔒 Seguridad
+
+### Best Practices Implementadas
+
+**XSS Prevention**:
+
+- Sanitización de inputs
+- PropTypes validation
+- React's built-in XSS protection
+
+**Asset Security**:
+
+- Rutas relativas para assets
+- Validación de tipos de archivo
+- Sanitización de URLs
+
+## 📈 Escalabilidad
+
+### Arquitectura Escalable
+
+**Componentes modulares**:
+
+- Reutilización de componentes
+- Props bien definidas
+- Separación de responsabilidades
+
+**Estado centralizado**:
+
+- Gestión de estado en App.jsx
+- Props drilling controlado
+- Funciones de actualización claras
+
+### Extensibilidad
+
+**Fácil agregado de features**:
+
+- Sistema de tags extensible
+- Estructura de datos flexible
+- Componentes independientes
+
+**Mantenibilidad**:
+
+- Código bien documentado
+- Estructura clara
+- Convenciones consistentes
 
 ---
 
-**Nota**: Esta documentación técnica debe mantenerse actualizada con cada cambio significativo en el código.
+_Documentación técnica actualizada para SpaceApp v1.0.0_

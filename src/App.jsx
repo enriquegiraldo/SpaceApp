@@ -60,11 +60,15 @@ const App = () => {
   const [imagenesFiltradas, setImagenesFiltradas] = useState([]);
 
   useEffect(
+    
+
     () => {
       const filtradas = fotos.filter(img => {
         const conincideTexto = img.titulo.toLowerCase().includes(terminoDeBusqueda.toLowerCase());
         const coincideTag = tagSeleccionado === 0 || img.tagId === tagSeleccionado;
         return conincideTexto && coincideTag;
+
+        
       });
       setImagenesFiltradas(filtradas);
     },
@@ -90,12 +94,14 @@ const App = () => {
 
   return (
     <>
+      
+    
       <FondoGradiente>
         <GlobalStyles />
         <AppContainer>
           <Cabecera terminoDeBusqueda={terminoDeBusqueda} setTerminoDeBusqueda={setTerminoDeBusqueda} />
           <MainContainer>
-            <BarraLateral />
+            <BarraLateral />git 
             <ContenidoGaleria>
               <Banner
                 texto="La galería más completa del espacio"
