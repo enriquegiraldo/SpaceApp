@@ -1,6 +1,6 @@
-
+//Tags/index.jsx
 import styled from "styled-components"
-import tags from "./tags.json"
+import PropTypes from "prop-types";
 
 const TagsContainer = styled.section`
     display: flex;
@@ -13,7 +13,6 @@ const TagTitulo = styled.h3`
     font-size: 24px;
     margin: 0;    
 `;
-
 const Tag = styled.button`
     font-size: 24px;
     color: #FFFFFF;
@@ -29,21 +28,50 @@ const Tag = styled.button`
   }
 `;
 const Div = styled.div`
+
     display: flex;
     gap: 24px;
     justify-content: end;
-`
-const Tags = () => {
+`;
+const Tags = ({ tags, tagSeleccionado, setTagSeleccionado }) => {
     return (
         <TagsContainer>
             <TagTitulo>Buscar por tags:</TagTitulo>
             <Div>
-            {tags.map(tag => { return <Tag key={tag.id}>{tag.titulo}</Tag> })}
-            </Div>
+                
+             {tags.map((tag) => (
+                 <Tag
+                 key={tag.id}
+                 onClick={() => setTagSeleccionado(tag.id)}
+                 style={{
+                     backgroundColor: tagSeleccionado === tag.id ? "#C98CF1" : "",
+                    }}
+                    >
+            {tag.titulo}
+          </Tag>
+        ))}
+        </Div>
+      
         </TagsContainer>
     )
-}
+};
+Tags.propTypes = {
+    tags: PropTypes.arrayOf(
+        PropTypes.shape({
+            id: PropTypes.number.isRequired,
+            titulo: PropTypes.string.isRequired,
+        })
+    ).isRequired,
+    tagSeleccionado: PropTypes.number.isRequired,
+    setTagSeleccionado: PropTypes.func.isRequired,
+};
+Tags.defaultProps = {
+    tags: [],
+    tagSeleccionado: 0,
+    setTagSeleccionado: () => {},
+};
 
 
 
 export default Tags;
+//

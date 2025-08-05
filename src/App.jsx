@@ -1,3 +1,4 @@
+//App.jsx
 import styled from "styled-components";
 import GlobalStyles from "./components/GlobalStyles";
 import Cabecera from "./components/Cabecera";
@@ -6,10 +7,10 @@ import Banner from "./components/Banner";
 import banner from "./assets/banner.png";
 import Galeria from "./components/Galeria";
 import fotos from "./fotos.json";
-import { useState } from "react";
+import tags from "./components/Galeria/Tags/tags.json";
+import { useState, useEffect } from "react";
 import ModalZoom from "./components/ModalZoom";
 import Pie from "./components/Pie"
-
 
 const FondoGradiente = styled.div`
   background: linear-gradient(
@@ -22,7 +23,6 @@ const FondoGradiente = styled.div`
   min-height: 100vh;
   padding: 24px 0;
 `;
-
 const AppContainer = styled.div`
   width: 100%;
   max-width: 2440px; /* Máximo ancho para pantallas grandes */
@@ -34,7 +34,6 @@ const AppContainer = styled.div`
     padding: 0 8px;
   }
 `;
-
 const MainContainer = styled.main`
   display: flex;
 
@@ -46,7 +45,6 @@ const MainContainer = styled.main`
     gap: 32px;
   }
 `;
-
 const ContenidoGaleria = styled.section`
   display: flex;
   flex-direction: column;
@@ -57,7 +55,23 @@ const ContenidoGaleria = styled.section`
 const App = () => {
   const [fotosDeGaleria, setFotosDeGaleria] = useState(fotos);
   const [fotoSeleccionada, setFotoSeleccionada] = useState(null);
-  
+  const [terminoDeBusqueda, setTerminoDeBusqueda] = useState("");
+  const [tagSeleccionado, setTagSeleccionado] = useState(0);
+  const [imagenesFiltradas, setImagenesFiltradas] = useState([]);
+
+  useEffect(
+    () => {
+      const filtradas = fotos.filter(img => {
+        const conincideTexto = img.titulo.toLowerCase().includes(terminoDeBusqueda.toLowerCase());
+        const coincideTag = tagSeleccionado === 0 || img.tagId === tagSeleccionado;
+        return conincideTexto && coincideTag;
+      });
+      setImagenesFiltradas(filtradas);
+    },
+    [terminoDeBusqueda, tagSeleccionado]
+  );
+
+
   const alAltenerarFavorito = (foto) => {
     if (foto.id === fotoSeleccionada?.id) {
       setFotoSeleccionada({
@@ -79,7 +93,7 @@ const App = () => {
       <FondoGradiente>
         <GlobalStyles />
         <AppContainer>
-          <Cabecera />
+          <Cabecera terminoDeBusqueda={terminoDeBusqueda} setTerminoDeBusqueda={setTerminoDeBusqueda} />
           <MainContainer>
             <BarraLateral />
             <ContenidoGaleria>
@@ -87,12 +101,19 @@ const App = () => {
                 texto="La galería más completa del espacio"
                 backgroundImage={banner}
               />
-              <Galeria alSeleccionarFoto={foto => setFotoSeleccionada(foto)} fotos={fotosDeGaleria} alAltenerarFavorito={alAltenerarFavorito} />
+              <Galeria 
+                fotos={imagenesFiltradas.length > 0 ? imagenesFiltradas : fotosDeGaleria}
+                alSeleccionarFoto={foto => setFotoSeleccionada(foto)}
+                alAltenerarFavorito={alAltenerarFavorito}
+                imagenes={imagenesFiltradas.length > 0 ? imagenesFiltradas : fotos}
+                tags={tags}
+                tagSeleccionado={tagSeleccionado}
+                setTagSeleccionado={setTagSeleccionado} />
             </ContenidoGaleria>
           </MainContainer>
         </AppContainer>
         <ModalZoom foto={fotoSeleccionada} alCerrar={() => setFotoSeleccionada(null)} alAltenerarFavorito={alAltenerarFavorito} />
-      <Pie/>
+        <Pie />
       </FondoGradiente>
     </>
   );
